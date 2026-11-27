@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>pay.monobank.ua/2611263TBm7</title>
+
+  <!-- Google Fonts: Inter (400, 500, 600, 700) matching Monobank mobile ticket typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Unified light gray page surface & crisp Inter typography */
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+      background-color: #f4f5f7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Hide native number input spinners for cleaner stepper UI */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* Vibrant lavender-blue -> purple -> coral-pink Monobank badge gradient */
+    .mono-badge-gradient {
+      background:
+        radial-gradient(circle at 18% 14%, rgba(114, 128, 238, 0.96) 0%, rgba(114, 128, 238, 0) 58%),
+        radial-gradient(circle at 86% 36%, rgba(176, 84, 218, 0.95) 0%, rgba(176, 84, 218, 0) 58%),
+        radial-gradient(circle at 26% 88%, rgba(242, 77, 134, 0.98) 0%, rgba(242, 77, 134, 0) 62%),
+        linear-gradient(145deg, #7280ee 0%, #b054da 48%, #f24d86 100%);
+    }
+
+    /* Seamless right-to-left continuous marquee animation */
+    @keyframes marqueeScroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 14s linear infinite;
+      will-change: transform;
+    }
+
+    /* Horizontal dashed perforation divider */
+    .perforation-line {
+      background-image: repeating-linear-gradient(
+        to right,
+        #d5d9e0 0px,
+        #d5d9e0 8px,
+        transparent 8px,
+        transparent 18px
+      );
+    }
+
+    /* Smooth modal pop-in transition */
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .modal-animate {
+      animation: modalFadeIn 0.18s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full bg-[#f4f5f7] text-[#111111] flex justify-center m-0 p-0">
+
+  <!-- Centered responsive mobile container (max-width 420px, unified #f4f5f7 surface) -->
+  <div class="w-full max-w-[420px] min-h-screen bg-[#f4f5f7] flex flex-col relative overflow-x-hidden mx-auto">
+
+    <!-- Main Ticket Content -->
+    <main class="flex-1 px-[12px] pt-[14px] pb-[28px] relative flex flex-col items-center">
+
+      <!-- 1. Top-Right Info Button (i) with accessible touch target -->
+      <button
+        id="openModalBtn"
+        type="button"
+        aria-label="Редагувати квиток"
+        title="Редагувати параметри квитка"
+        class="absolute top-[8px] right-[10px] w-[38px] h-[38px] rounded-full flex items-center justify-center z-20 cursor-pointer transition-colors hover:bg-black/5 active:bg-black/10 focus:outline-none"
+      >
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="11" stroke="#7d828c" stroke-width="1.55"/>
+          <circle cx="14" cy="9.6" r="1.2" fill="#7d828c"/>
+          <path d="M14 13.1V18.7" stroke="#7d828c" stroke-width="1.65" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <!-- 2. Top Circular Gradient Icon (60x60px) inside Concave Semicircular Cutout (74x74px) -->
+      <div
+        aria-hidden="true"
+        class="w-[74px] h-[74px] rounded-full bg-[#f4f5f7] mt-[6px] -mb-[37px] relative z-10 flex items-center justify-center shrink-0"
+      >
+        <div class="mono-badge-gradient w-[60px] h-[60px] rounded-full flex items-center justify-center shadow-[0_2px_8px_rgba(176,84,218,0.18)]">
+          <!-- Vector die-cut sticker: Monobank cat peeking behind & holding a tilted (-5deg) black QR tile -->
+          <svg
+            class="w-[38px] h-[38px] -rotate-[5deg] overflow-visible"
+            viewBox="0 0 64 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <!-- White sticker outline -->
+            <g fill="#ffffff" stroke="#ffffff" stroke-width="6.8" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M18.8 20.5 L23.8 7.6 C24.4 6.2 26.2 6.0 27.1 7.2 L34.2 18.6 Z"/>
+              <path d="M35.4 18.8 L43.4 13.6 C44.6 12.9 46.0 13.8 46.0 15.2 L46.2 20.5 Z"/>
+              <rect x="15.2" y="18.2" width="33.8" height="33.8" rx="7.2"/>
+              <path d="M18.6 19.6 C14.4 18.6 10.6 21.8 10.4 26.4 C10.2 29.8 12.6 31.6 15.2 30.8 C17.6 30.0 19.4 27.2 19.8 23.6 C20.0 21.4 19.6 20.0 18.6 19.6 Z"/>
+              <path d="M45.8 43.2 C49.6 42.2 53.2 44.6 53.0 48.2 C52.8 51.6 49.6 53.6 46.2 52.6 C43.8 51.8 43.2 49.4 43.6 46.6 C43.9 44.6 44.6 43.5 45.8 43.2 Z"/>
+            </g>
+
+            <!-- Pointed cat ears poking over top edge -->
+            <path
+              d="M18.8 20.5 L23.8 7.6 C24.4 6.2 26.2 6.0 27.1 7.2 L34.2 18.6 Z"
+              fill="#ffffff"
+              stroke="#0c0c0e"
+              stroke-width="2.3"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M24.8 8.4 C24.4 12.0 24.0 15.2 23.8 18.4"
+              stroke="#0c0c0e"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+            <path
+              d="M35.4 18.8 L43.4 13.6 C44.6 12.9 46.0 13.8 46.0 15.2 L46.2 20.5 Z"
+              fill="#ffffff"
+              stroke="#0c0c0e"
+              stroke-width="2.3"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M43.4 15.0 L39.8 18.2"
+              stroke="#0c0c0e"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+
+            <!-- Black rounded QR tile -->
+            <rect x="15.2" y="18.2" width="33.8" height="33.8" rx="7.2" fill="#0c0c0e"/>
+
+            <!-- Subtle white corner viewfinder brackets & mini QR squares -->
+            <g stroke="#ffffff" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <path d="M18.6 26.2 V23.3 C18.6 22.1 19.6 21.2 20.8 21.2 H23.6"/>
+              <path d="M40.6 21.2 H43.4 C44.6 21.2 45.6 22.1 45.6 23.3 V26.2"/>
+              <path d="M18.6 44.0 V46.9 C18.6 48.1 19.6 49.0 20.8 49.0 H23.6"/>
+              <path d="M40.6 49.0 H43.4 C44.6 49.0 45.6 48.1 45.6 46.9 V44.0"/>
+
+              <!-- Three small white rounded squares -->
+              <rect x="22.1" y="25.0" width="7.9" height="7.9" rx="1.6"/>
+              <rect x="33.8" y="25.0" width="7.9" height="7.9" rx="1.6"/>
+              <rect x="22.1" y="36.8" width="7.9" height="7.9" rx="1.6"/>
+
+              <!-- Diagonal double-square / percent-like mini symbol -->
+              <rect x="33.8" y="36.8" width="4.2" height="4.2" rx="0.9"/>
+              <rect x="37.7" y="40.7" width="4.2" height="4.2" rx="0.9"/>
+            </g>
+
+            <!-- Cute white cat paws gripping left and bottom-right sides -->
+            <path
+              d="M18.6 19.6 C14.4 18.6 10.6 21.8 10.4 26.4 C10.2 29.8 12.6 31.6 15.2 30.8 C17.6 30.0 19.4 27.2 19.8 23.6 C20.0 21.4 19.6 20.0 18.6 19.6 Z"
+              fill="#ffffff"
+              stroke="#0c0c0e"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M16.2 22.8 C17.4 23.0 18.5 23.4 19.3 23.9 M15.3 25.9 C16.5 26.1 17.6 26.5 18.5 27.0"
+              stroke="#0c0c0e"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M45.8 43.2 C49.6 42.2 53.2 44.6 53.0 48.2 C52.8 51.6 49.6 53.6 46.2 52.6 C43.8 51.8 43.2 49.4 43.6 46.6 C43.9 44.6 44.6 43.5 45.8 43.2 Z"
+              fill="#ffffff"
+              stroke="#0c0c0e"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M44.3 46.4 C45.4 46.6 46.4 46.8 47.4 46.7 M44.2 49.4 C45.4 49.6 46.5 49.7 47.5 49.5"
+              stroke="#0c0c0e"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <!-- 3. White Ticket Card + Seamless 11-Wave Scalloped Bottom Edge -->
+      <div class="w-full flex flex-col drop-shadow-[0_2px_10px_rgba(0,0,0,0.032)]">
+
+        <!-- White Ticket Card Body -->
+        <section class="w-full bg-white rounded-t-[18px] relative pt-[45px]">
+
+          <!-- 4. Continuous Purple Marquee Bar (height 31px) -->
+          <div class="w-full bg-[#f6edf8] overflow-hidden h-[31px] flex items-center select-none" aria-hidden="true">
+            <div class="marquee-track">
+              <div class="whitespace-nowrap text-[13.5px] font-normal text-[#8b3aa3] tracking-[-0.005em]">
+                філософія, психологія. Найголовніше — залишайтеся людьми і кричіть, що ви живі. Я живий!<span class="inline-block mx-2.5 text-[9.5px] align-middle opacity-90">♦</span>Життя — цікаве, і мотивація то є сильна: філософія, психологія. Найголовніше — залишайтеся людьми і кричіть, що ви живі. Я живий!<span class="inline-block mx-2.5 text-[9.5px] align-middle opacity-90">♦</span>Життя — цікаве, і мотивація то є сильна:&nbsp;
+              </div>
+              <div class="whitespace-nowrap text-[13.5px] font-normal text-[#8b3aa3] tracking-[-0.005em]">
+                філософія, психологія. Найголовніше — залишайтеся людьми і кричіть, що ви живі. Я живий!<span class="inline-block mx-2.5 text-[9.5px] align-middle opacity-90">♦</span>Життя — цікаве, і мотивація то є сильна: філософія, психологія. Найголовніше — залишайтеся людьми і кричіть, що ви живі. Я живий!<span class="inline-block mx-2.5 text-[9.5px] align-middle opacity-90">♦</span>Життя — цікаве, і мотивація то є сильна:&nbsp;
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Upper Ticket Information Block -->
+          <div class="px-5 pt-[15px] pb-[18px] text-center">
+            <!-- Transport Title -->
+            <div id="transportTitle" class="text-[17px] font-medium text-[#161618] tracking-[-0.01em] mb-[14px] leading-snug">
+              Тролейбус
+            </div>
+
+            <!-- Subtle Short Horizontal Divider (96px wide) -->
+            <div class="w-[96px] h-px bg-[#f0f1f3] mx-auto mb-[16px]"></div>
+
+            <!-- Real-Time User Purchase Date & Time -->
+            <div id="purchaseMeta" class="text-[14px] font-normal text-[#6e737d] tracking-[-0.005em] mb-[9px]">
+              Purchased November 27 in 2:39 AM
+            </div>
+
+            <!-- Large Bold Ticket Count (singular/plural: "1 ticket" / "2 tickets") -->
+            <h1 id="ticketCountDisplay" class="text-[36px] font-bold text-[#0e0e0f] tracking-[-0.6px] leading-[1.12] mb-[16px]">
+              1 ticket
+            </h1>
+
+            <!-- Oval Gradient Countdown Pill -->
+            <div
+              id="statusPill"
+              class="inline-flex items-center justify-center gap-[8px] px-[22px] py-[8px] min-w-[232px] rounded-full bg-[linear-gradient(90deg,#d7f1e3_0%,#d8eafa_100%)] transition-colors duration-300"
+            >
+              <svg class="w-[15px] h-[15px] shrink-0 -rotate-90" viewBox="0 0 20 20" aria-hidden="true">
+                <circle
+                  id="timerRingBg"
+                  cx="10"
+                  cy="10"
+                  r="8"
+                  fill="none"
+                  stroke="rgba(58, 167, 109, 0.22)"
+                  stroke-width="1.4"
+                ></circle>
+                <circle
+                  id="timerRing"
+                  cx="10"
+                  cy="10"
+                  r="8"
+                  fill="none"
+                  stroke="#3aa76d"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  class="transition-[stroke-dashoffset,stroke] duration-300 ease-linear"
+                ></circle>
+              </svg>
+              <span id="statusText" class="text-[15px] font-normal text-[#1c1e22] tabular-nums tracking-[-0.01em]">
+                Ticket is valid — 60:00
+              </span>
+            </div>
+
+            <!-- Vehicle Row (wraps gracefully for longer names like "Муніципальний автобус") -->
+            <div class="flex flex-wrap items-baseline justify-center gap-x-[7px] gap-y-0.5 mt-[21px] mb-[8px] px-2 leading-tight">
+              <span id="vehicleTypeLabel" class="text-[17px] font-normal text-[#555962] tracking-[-0.005em]">Тролейбус</span>
+              <span class="text-[22px] font-bold text-[#111111] tracking-[-0.015em] whitespace-nowrap">
+                № <span id="vehicleNumber">000</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- 6. Perforation Divider with Deep 26x26px Semicircular Side Cutouts -->
+          <div class="relative h-[30px] flex items-center px-[22px]" aria-hidden="true">
+            <span class="absolute top-1/2 -left-[13px] -translate-y-1/2 w-[26px] h-[26px] rounded-full bg-[#f4f5f7]"></span>
+            <div class="w-full h-[2px] perforation-line"></div>
+            <span class="absolute top-1/2 -right-[13px] -translate-y-1/2 w-[26px] h-[26px] rounded-full bg-[#f4f5f7]"></span>
+          </div>
+
+          <!-- 7. Lower Ticket Section: Elevated 216x216px QR Card + Random Ticket Number -->
+          <div class="px-[20px] pt-[28px] pb-[32px] flex flex-col items-center">
+            <!-- Rounded White QR Container (216x216px, 22px padding around 172px SVG QR) -->
+            <div class="w-[216px] h-[216px] bg-white rounded-[20px] p-[22px] shadow-[0_10px_28px_rgba(0,0,0,0.07),0_2px_6px_rgba(0,0,0,0.03)] flex items-center justify-center relative mb-[32px]">
+              <div id="qrMount" class="w-[172px] h-[172px] flex items-center justify-center"></div>
+            </div>
+
+            <!-- Randomly Generated 6-Digit Ticket Number -->
+            <div class="text-[14.5px] font-normal text-[#6e737d] tracking-[-0.005em]">
+              Number: <span id="ticketNumber" class="text-[#111111] font-medium tabular-nums">--- ---</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. Seamless 11-Wave Scalloped Bottom Edge (385u width = 11 x 35u waves) -->
+        <div class="w-full h-[16px] -mt-[1px] block overflow-hidden leading-none" aria-hidden="true">
+          <svg class="w-full h-[16px] block" viewBox="0 0 385 16" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              fill="#ffffff"
+              d="M0,0 L0,2.5
+                 C6.4,2.5 11.1,15.2 17.5,15.2 C23.9,15.2 28.6,2.5 35,2.5
+                 C41.4,2.5 46.1,15.2 52.5,15.2 C58.9,15.2 63.6,2.5 70,2.5
+                 C76.4,2.5 81.1,15.2 87.5,15.2 C93.9,15.2 98.6,2.5 105,2.5
+                 C111.4,2.5 116.1,15.2 122.5,15.2 C128.9,15.2 133.6,2.5 140,2.5
+                 C146.4,2.5 151.1,15.2 157.5,15.2 C163.9,15.2 168.6,2.5 175,2.5
+                 C181.4,2.5 186.1,15.2 192.5,15.2 C198.9,15.2 203.6,2.5 210,2.5
+                 C216.4,2.5 221.1,15.2 227.5,15.2 C233.9,15.2 238.6,2.5 245,2.5
+                 C251.4,2.5 256.1,15.2 262.5,15.2 C268.9,15.2 273.6,2.5 280,2.5
+                 C286.4,2.5 291.1,15.2 297.5,15.2 C303.9,15.2 308.6,2.5 315,2.5
+                 C321.4,2.5 326.1,15.2 332.5,15.2 C338.9,15.2 343.6,2.5 350,2.5
+                 C356.4,2.5 361.1,15.2 367.5,15.2 C373.9,15.2 378.6,2.5 385,2.5
+                 L385,0 Z"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <!-- 9. Footer Caption -->
+      <p class="text-center text-[12.8px] font-normal leading-[1.38] text-[#7c818b] mt-[22px] px-6">
+        You can reopen this page through your<br>browser history
+      </p>
+    </main>
+  </div>
+
+  <!-- 10. Interactive Edit Modal (opened via top-right (i) button) -->
+  <div
+    id="editModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    class="fixed inset-0 bg-black/45 backdrop-blur-[3px] hidden items-center justify-center p-4 z-50 overflow-y-auto"
+  >
+    <div class="w-full max-w-[372px] bg-white rounded-[22px] p-5 shadow-[0_18px_42px_rgba(0,0,0,0.24)] modal-animate my-auto">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="modalTitle" class="text-[17.5px] font-semibold text-[#111111] tracking-[-0.015em]">Редагувати квиток</h2>
+        <button
+          id="closeModalBtn"
+          type="button"
+          aria-label="Закрити"
+          class="w-9 h-9 rounded-full bg-[#f2f3f5] text-[#555] text-xl leading-none flex items-center justify-center cursor-pointer hover:bg-[#e7e9ed] active:bg-[#dde0e6] transition-colors"
+        >
+          &times;
+        </button>
+      </div>
+
+      <form id="editForm" class="space-y-4">
+        <!-- 1. One-Tap Transport Selector -->
+        <div>
+          <span id="transportGroupLabel" class="block text-[13px] font-medium text-[#555962] mb-2">
+            Транспорт
+          </span>
+          <div
+            id="transportSelector"
+            role="radiogroup"
+            aria-labelledby="transportGroupLabel"
+            class="flex flex-col gap-2"
+          >
+            <!-- Option: Трамвай -->
+            <button
+              type="button"
+              role="radio"
+              aria-checked="false"
+              data-transport="Трамвай"
+              class="transport-option w-full flex items-center justify-between px-3.5 py-2.5 rounded-[13px] border-[1.5px] border-[#e2e5eb] bg-white text-left text-[14.5px] font-medium text-[#23252a] cursor-pointer transition-all hover:border-[#c9b3dc] active:scale-[0.99]"
+            >
+              <span>Трамвай</span>
+              <span class="option-indicator w-5 h-5 rounded-full border-[1.8px] border-[#c8cdd6] flex items-center justify-center shrink-0 transition-all">
+                <svg class="option-check w-3 h-3 text-white opacity-0 transition-opacity" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.2L6.6 11.3L12.5 4.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+
+            <!-- Option: Тролейбус (Selected by default) -->
+            <button
+              type="button"
+              role="radio"
+              aria-checked="true"
+              data-transport="Тролейбус"
+              class="transport-option w-full flex items-center justify-between px-3.5 py-2.5 rounded-[13px] border-[1.5px] border-[#b054da] bg-[#faf2fd] text-left text-[14.5px] font-medium text-[#111111] cursor-pointer transition-all hover:border-[#b054da] active:scale-[0.99]"
+            >
+              <span>Тролейбус</span>
+              <span class="option-indicator w-5 h-5 rounded-full border-[1.8px] border-transparent bg-[linear-gradient(135deg,#7280ee_0%,#b054da_55%,#f24d86_100%)] flex items-center justify-center shrink-0 transition-all">
+                <svg class="option-check w-3 h-3 text-white opacity-100 transition-opacity" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.2L6.6 11.3L12.5 4.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+
+            <!-- Option: Муніципальний автобус -->
+            <button
+              type="button"
+              role="radio"
+              aria-checked="false"
+              data-transport="Муніципальний автобус"
+              class="transport-option w-full flex items-center justify-between px-3.5 py-2.5 rounded-[13px] border-[1.5px] border-[#e2e5eb] bg-white text-left text-[14.5px] font-medium text-[#23252a] cursor-pointer transition-all hover:border-[#c9b3dc] active:scale-[0.99]"
+            >
+              <span>Муніципальний автобус</span>
+              <span class="option-indicator w-5 h-5 rounded-full border-[1.8px] border-[#c8cdd6] flex items-center justify-center shrink-0 transition-all">
+                <svg class="option-check w-3 h-3 text-white opacity-0 transition-opacity" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.2L6.6 11.3L12.5 4.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Ticket Quantity Selector: Quick Presets (1..5) + Stepper (1..99) -->
+        <div>
+          <label for="inputTicketCount" class="block text-[13px] font-medium text-[#555962] mb-2">
+            Кількість квитків
+          </label>
+
+          <!-- Quick-tap preset buttons: 1, 2, 3, 4, 5 -->
+          <div class="grid grid-cols-5 gap-2 mb-2.5" role="group" aria-label="Швидкий вибір кількості квитків">
+            <button
+              type="button"
+              data-qty="1"
+              class="qty-preset h-[40px] rounded-[11px] border-[1.5px] border-[#b054da] bg-[#faf2fd] text-[#8b3aa3] text-[15px] font-semibold cursor-pointer transition-all active:scale-95"
+            >
+              1
+            </button>
+            <button
+              type="button"
+              data-qty="2"
+              class="qty-preset h-[40px] rounded-[11px] border-[1.5px] border-[#e2e5eb] bg-white text-[#23252a] text-[15px] font-semibold cursor-pointer transition-all hover:border-[#c9b3dc] active:scale-95"
+            >
+              2
+            </button>
+            <button
+              type="button"
+              data-qty="3"
+              class="qty-preset h-[40px] rounded-[11px] border-[1.5px] border-[#e2e5eb] bg-white text-[#23252a] text-[15px] font-semibold cursor-pointer transition-all hover:border-[#c9b3dc] active:scale-95"
+            >
+              3
+            </button>
+            <button
+              type="button"
+              data-qty="4"
+              class="qty-preset h-[40px] rounded-[11px] border-[1.5px] border-[#e2e5eb] bg-white text-[#23252a] text-[15px] font-semibold cursor-pointer transition-all hover:border-[#c9b3dc] active:scale-95"
+            >
+              4
+            </button>
+            <button
+              type="button"
+              data-qty="5"
+              class="qty-preset h-[40px] rounded-[11px] border-[1.5px] border-[#e2e5eb] bg-white text-[#23252a] text-[15px] font-semibold cursor-pointer transition-all hover:border-[#c9b3dc] active:scale-95"
+            >
+              5
+            </button>
+          </div>
+
+          <!-- Integrated - / Numeric Input / + Stepper (1..99) -->
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="qtyDecrementBtn"
+              aria-label="Зменшити кількість квитків"
+              class="w-[44px] h-[42px] shrink-0 rounded-[12px] border-[1.5px] border-[#dde1e7] bg-[#f8f9fb] text-[#23252a] text-[20px] font-medium leading-none flex items-center justify-center cursor-pointer hover:border-[#b054da] hover:text-[#8b3aa3] hover:bg-[#faf2fd] active:scale-95 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              &minus;
+            </button>
+
+            <input
+              type="number"
+              id="inputTicketCount"
+              min="1"
+              max="99"
+              step="1"
+              value="1"
+              inputmode="numeric"
+              aria-label="Кількість квитків"
+              class="flex-1 min-w-0 h-[42px] border-[1.5px] border-[#dde1e7] rounded-[12px] px-3 text-center text-[15.5px] font-semibold text-[#111111] tabular-nums outline-none focus:border-[#b054da] transition-colors"
+            >
+
+            <button
+              type="button"
+              id="qtyIncrementBtn"
+              aria-label="Збільшити кількість квитків"
+              class="w-[44px] h-[42px] shrink-0 rounded-[12px] border-[1.5px] border-[#dde1e7] bg-[#f8f9fb] text-[#23252a] text-[20px] font-medium leading-none flex items-center justify-center cursor-pointer hover:border-[#b054da] hover:text-[#8b3aa3] hover:bg-[#faf2fd] active:scale-95 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Vehicle Number Input (defaults to 000) -->
+        <div>
+          <label for="inputVehicleNum" class="block text-[13px] font-medium text-[#555962] mb-1.5">
+            Номер транспорту
+          </label>
+          <input
+            type="text"
+            id="inputVehicleNum"
+            value="000"
+            placeholder="000"
+            class="w-full h-[42px] border-[1.5px] border-[#dde1e7] rounded-[12px] px-3.5 text-[15px] text-[#111111] outline-none focus:border-[#b054da] transition-colors"
+          >
+        </div>
+
+        <!-- 4. Ticket Number Input + Inline Random Shuffle Button -->
+        <div>
+          <label for="inputTicketNum" class="block text-[13px] font-medium text-[#555962] mb-1.5">
+            Номер квитка
+          </label>
+          <div class="flex items-center gap-2">
+            <input
+              type="text"
+              id="inputTicketNum"
+              value=""
+              placeholder="123 456"
+              class="flex-1 min-w-0 h-[42px] border-[1.5px] border-[#dde1e7] rounded-[12px] px-3.5 text-[15px] text-[#111111] tabular-nums outline-none focus:border-[#b054da] transition-colors"
+            >
+            <button
+              type="button"
+              id="shuffleTicketNumBtn"
+              aria-label="Згенерувати випадковий номер квитка"
+              title="Згенерувати випадковий номер"
+              class="w-[44px] h-[42px] shrink-0 rounded-[12px] border-[1.5px] border-[#dde1e7] bg-[#f8f9fb] text-[#555962] flex items-center justify-center cursor-pointer hover:border-[#b054da] hover:text-[#8b3aa3] hover:bg-[#faf2fd] active:scale-95 transition-all"
+            >
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- 5. Ticket Validity Duration Input (minutes) -->
+        <div>
+          <label for="inputDuration" class="block text-[13px] font-medium text-[#555962] mb-1.5">
+            Тривалість дії квитка (хвилин)
+          </label>
+          <input
+            type="number"
+            id="inputDuration"
+            min="1"
+            max="1440"
+            value="60"
+            required
+            class="w-full h-[42px] border-[1.5px] border-[#dde1e7] rounded-[12px] px-3.5 text-[15px] text-[#111111] outline-none focus:border-[#b054da] transition-colors"
+          >
+        </div>
+
+        <!-- 6. Save & Cancel Actions -->
+        <div class="flex gap-2.5 pt-1.5">
+          <button
+            type="button"
+            id="cancelModalBtn"
+            class="flex-1 h-11 rounded-[12px] bg-[#f1f2f5] text-[#3a3d45] text-[14.5px] font-medium cursor-pointer hover:bg-[#e6e8ed] active:bg-[#dcdfe6] transition-colors"
+          >
+            Скасувати
+          </button>
+          <button
+            type="submit"
+            class="flex-1 h-11 rounded-[12px] text-white text-[14.5px] font-medium cursor-pointer bg-[linear-gradient(135deg,#7280ee_0%,#b054da_55%,#f24d86_100%)] active:opacity-90 transition-opacity shadow-[0_4px_12px_rgba(176,84,218,0.28)]"
+          >
+            Зберегти
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Monobank Mobile Transit Ticket Controller
+     * - Typography: Inter with precise weights & sizing matching pay.monobank.ua
+     * - Defaults: "Тролейбус", quantity 1 ("1 ticket"), vehicle number "000", random 6-digit number "XXX XXX"
+     * - Live local purchase timestamp ("Purchased [Month] [Day] in [H:MM AM/PM]")
+     * - Live 1-second countdown (default 60:00) with animated green/red SVG ring
+     * - Deterministic Version 5 (37x37) inline SVG QR code (172x172px inside 216x216px card):
+     *   * Sharp 90-degree 7x7 corner finders at (0,0), (30,0), (0,30)
+     *   * Organic liquid rounded modules (r=0.42) merging seamlessly across orthogonal neighbors
+     *   * 5x5 alignment pattern at (28..32, 28..32) with rounded center dot (r=0.35)
+     *   * Rounded 9x9 central cutout window hosting the wide black Monobank cat head silhouette
+     *   * Seeded from transportName, vehicleNumber, ticketCount, and ticketNumber
+     * - Interactive (i) edit modal with:
+     *   * 1-tap Transport selector (Трамвай / Тролейбус / Муніципальний автобус)
+     *   * Ticket Quantity selector (presets 1–5 + -/input/+ stepper for 1–99)
+     *   * Vehicle number, ticket number + shuffle button, duration in minutes
+     */
+    (function () {
+      const QR_SIZE = 37;             // QR Version 5 matrix (37x37 modules)
+      const MODULE_RADIUS = 0.42;     // Smooth corner radius for exposed data module corners
+      const ALIGN_DOT_RADIUS = 0.35;  // Subtle rounding for alignment center dot (30,30)
+      const SEAM_EPS = 0.02;          // Tiny overlap preventing hairline seams between merged modules
+      const MIN_TICKETS = 1;
+      const MAX_TICKETS = 99;
+
+      /**
+       * Generates a random 6-digit ticket number formatted as "XXX XXX".
+       * @returns {string}
+       */
+      function generateRandomTicketNumber() {
+        const part1 = Math.floor(100 + Math.random() * 900);
+        const part2 = String(Math.floor(Math.random() * 1000)).padStart(3, '0');
+        return `${part1} ${part2}`;
+      }
+
+      /**
+       * Clamps ticket quantity safely into [MIN_TICKETS, MAX_TICKETS].
+       * @param {number|string} rawVal
+       * @returns {number}
+       */
+      function clampTicketCount(rawVal) {
+        const parsed = parseInt(rawVal, 10);
+        if (!Number.isFinite(parsed)) return MIN_TICKETS;
+        return Math.min(MAX_TICKETS, Math.max(MIN_TICKETS, parsed));
+      }
+
+      /**
+       * Formats ticket count with proper English singular/plural ("1 ticket" vs "2 tickets").
+       * @param {number} count
+       * @returns {string}
+       */
+      function formatTicketCountLabel(count) {
+        return count === 1 ? '1 ticket' : `${count} tickets`;
+      }
+
+      // Active ticket state
+      const state = {
+        transportName: 'Тролейбус',
+        ticketCount: 1,
+        vehicleNumber: '000',
+        ticketNumber: generateRandomTicketNumber(),
+        durationMinutes: 60,
+        totalSeconds: 60 * 60,
+        remainingSeconds: 60 * 60
+      };
+
+      // Temporary modal selections before saving
+      let pendingTransport = state.transportName;
+      let pendingTicketCount = state.ticketCount;
+
+      // Ticket DOM references
+      const elTransportTitle = document.getElementById('transportTitle');
+      const elTicketCountDisplay = document.getElementById('ticketCountDisplay');
+      const elVehicleTypeLabel = document.getElementById('vehicleTypeLabel');
+      const elVehicleNumber = document.getElementById('vehicleNumber');
+      const elTicketNumber = document.getElementById('ticketNumber');
+      const elPurchaseMeta = document.getElementById('purchaseMeta');
+      const elStatusText = document.getElementById('statusText');
+      const elStatusPill = document.getElementById('statusPill');
+      const elTimerRing = document.getElementById('timerRing');
+      const elTimerRingBg = document.getElementById('timerRingBg');
+      const elQrMount = document.getElementById('qrMount');
+
+      // Modal DOM references
+      const modal = document.getElementById('editModal');
+      const openModalBtn = document.getElementById('openModalBtn');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const cancelModalBtn = document.getElementById('cancelModalBtn');
+      const editForm = document.getElementById('editForm');
+      const shuffleTicketNumBtn = document.getElementById('shuffleTicketNumBtn');
+      const transportOptions = Array.from(document.querySelectorAll('.transport-option'));
+
+      // Quantity controls
+      const qtyPresetButtons = Array.from(document.querySelectorAll('.qty-preset'));
+      const qtyDecrementBtn = document.getElementById('qtyDecrementBtn');
+      const qtyIncrementBtn = document.getElementById('qtyIncrementBtn');
+      const inputTicketCount = document.getElementById('inputTicketCount');
+
+      // Other form inputs
+      const inputVehicleNum = document.getElementById('inputVehicleNum');
+      const inputTicketNum = document.getElementById('inputTicketNum');
+      const inputDuration = document.getElementById('inputDuration');
+
+      // Countdown ring stroke circumference (r = 8)
+      const RING_RADIUS = 8;
+      const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+      elTimerRing.style.strokeDasharray = `${RING_CIRCUMFERENCE}`;
+
+      const ACTIVE_PILL_BG = 'linear-gradient(90deg, #d7f1e3 0%, #d8eafa 100%)';
+      const EXPIRED_PILL_BG = 'linear-gradient(90deg, #fde2e2 0%, #fbe4e6 100%)';
+
+      /**
+       * Deterministic PRNG seeded from a string (FNV-1a hash + Mulberry32).
+       * @param {string} seedStr
+       * @returns {() => number}
+       */
+      function createSeededRandom(seedStr) {
+        let hash = 2166136261;
+        for (let i = 0; i < seedStr.length; i++) {
+          hash ^= seedStr.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        let a = hash >>> 0;
+        return function nextRand() {
+          a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      /**
+       * Checks whether cell (r, c) lies within any 7x7 finder pattern or its 1-module white separator.
+       */
+      function isFinderOrSeparator(r, c) {
+        if (r <= 7 && c <= 7) return true;
+        if (r <= 7 && c >= 29) return true;
+        if (r >= 29 && c <= 7) return true;
+        return false;
+      }
+
+      /**
+       * Checks whether cell (r, c) lies inside the 5x5 Version 5 alignment pattern (28..32, 28..32).
+       */
+      function isAlignmentArea(r, c) {
+        return r >= 28 && r <= 32 && c >= 28 && c <= 32;
+      }
+
+      /**
+       * Checks whether cell (r, c) lies in the slightly rounded 9x9 central clear zone around the cat.
+       */
+      function isCenterCutout(r, c) {
+        if (r < 14 || r > 22 || c < 14 || c > 22) return false;
+        const isCorner = (r === 14 || r === 22) && (c === 14 || c === 22);
+        return !isCorner;
+      }
+
+      /**
+       * Builds a deterministic 37x37 (QR Version 5) binary matrix seeded from ticket details.
+       * @param {string} seedKey
+       * @returns {number[][]}
+       */
+      function buildVersion5Matrix(seedKey) {
+        const rand = createSeededRandom(seedKey);
+        const grid = Array.from({ length: QR_SIZE }, () => new Array(QR_SIZE).fill(0));
+
+        // 1. Seeded data modules (~52% black density with subtle clustering)
+        for (let r = 0; r < QR_SIZE; r++) {
+          for (let c = 0; c < QR_SIZE; c++) {
+            if (isFinderOrSeparator(r, c) || isAlignmentArea(r, c) || isCenterCutout(r, c)) {
+              continue;
+            }
+            if (r === 6 || c === 6) continue;
+
+            const leftBlack = c > 0 && grid[r][c - 1] === 1;
+            const topBlack = r > 0 && grid[r - 1][c] === 1;
+            let prob = 0.50;
+            if (leftBlack) prob += 0.055;
+            if (topBlack) prob += 0.045;
+            if (leftBlack && topBlack) prob -= 0.045;
+
+            grid[r][c] = rand() < prob ? 1 : 0;
+          }
+        }
+
+        // 2. Three sharp 7x7 corner finder patterns at (0,0), (0,30), (30,0)
+        function paintFinder(sr, sc) {
+          for (let dr = 0; dr < 7; dr++) {
+            for (let dc = 0; dc < 7; dc++) {
+              const isOuter = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+              const isCenter = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+              grid[sr + dr][sc + dc] = (isOuter || isCenter) ? 1 : 0;
+            }
+          }
+        }
+        paintFinder(0, 0);
+        paintFinder(0, 30);
+        paintFinder(30, 0);
+
+        // 3. Alternating timing patterns along row 6 and column 6 (indices 8..28)
+        for (let i = 8; i <= 28; i++) {
+          const bit = i % 2 === 0 ? 1 : 0;
+          grid[6][i] = bit;
+          grid[i][6] = bit;
+        }
+
+        // 4. Version 5 5x5 alignment pattern at rows 28..32, cols 28..32 (center at 30,30)
+        for (let r = 28; r <= 32; r++) {
+          for (let c = 28; c <= 32; c++) {
+            const onOuterRing = r === 28 || r === 32 || c === 28 || c === 32;
+            const isCenterDot = r === 30 && c === 30;
+            grid[r][c] = (onOuterRing || isCenterDot) ? 1 : 0;
+          }
+        }
+
+        // 5. Mandatory dark module at (29, 8)
+        grid[29][8] = 1;
+
+        // 6. Guarantee clean rounded 9x9 central cutout window for the cat silhouette
+        for (let r = 14; r <= 22; r++) {
+          for (let c = 14; c <= 22; c++) {
+            if (isCenterCutout(r, c)) {
+              grid[r][c] = 0;
+            }
+          }
+        }
+
+        return grid;
+      }
+
+      /** Formats floating coordinates concisely for clean SVG path strings. */
+      function fmt(value) {
+        return Number(value.toFixed(3)).toString();
+      }
+
+      /**
+       * Generates a neighbor-aware organic SVG path for a single black module.
+       * - Exposed corners receive smooth Bezier rounding.
+       * - Orthogonal neighbor edges stay flush 90deg with tiny overlap to prevent gaps.
+       */
+      function buildOrganicModulePath(grid, r, c, radius) {
+        const hasN = r > 0 && grid[r - 1][c] === 1 && !isFinderOrSeparator(r - 1, c);
+        const hasS = r < QR_SIZE - 1 && grid[r + 1][c] === 1 && !isFinderOrSeparator(r + 1, c);
+        const hasW = c > 0 && grid[r][c - 1] === 1 && !isFinderOrSeparator(r, c - 1);
+        const hasE = c < QR_SIZE - 1 && grid[r][c + 1] === 1 && !isFinderOrSeparator(r, c + 1);
+
+        const x0 = c - (hasW ? SEAM_EPS : 0);
+        const x1 = c + 1 + (hasE ? SEAM_EPS : 0);
+        const y0 = r - (hasN ? SEAM_EPS : 0);
+        const y1 = r + 1 + (hasS ? SEAM_EPS : 0);
+
+        const rTL = (!hasN && !hasW) ? radius : 0;
+        const rTR = (!hasN && !hasE) ? radius : 0;
+        const rBR = (!hasS && !hasE) ? radius : 0;
+        const rBL = (!hasS && !hasW) ? radius : 0;
+
+        let d = `M${fmt(x0 + rTL)} ${fmt(y0)}`;
+        d += `L${fmt(x1 - rTR)} ${fmt(y0)}`;
+        if (rTR > 0) d += `Q${fmt(x1)} ${fmt(y0)} ${fmt(x1)} ${fmt(y0 + rTR)}`;
+
+        d += `L${fmt(x1)} ${fmt(y1 - rBR)}`;
+        if (rBR > 0) d += `Q${fmt(x1)} ${fmt(y1)} ${fmt(x1 - rBR)} ${fmt(y1)}`;
+
+        d += `L${fmt(x0 + rBL)} ${fmt(y1)}`;
+        if (rBL > 0) d += `Q${fmt(x0)} ${fmt(y1)} ${fmt(x0)} ${fmt(y1 - rBL)}`;
+
+        d += `L${fmt(x0)} ${fmt(y0 + rTL)}`;
+        if (rTL > 0) d += `Q${fmt(x0)} ${fmt(y0)} ${fmt(x0 + rTL)} ${fmt(y0)}`;
+
+        d += 'Z';
+        return d;
+      }
+
+      /**
+       * Renders the crisp 172x172px Version 5 (37x37) inline SVG QR code seeded from:
+       * transport name, vehicle number, ticket quantity, and ticket number.
+       */
+      function renderQRCode() {
+        try {
+          const seedKey = `mono-v5|${state.transportName.trim()}|${state.vehicleNumber.trim()}|qty:${state.ticketCount}|${state.ticketNumber.trim()}`;
+          const grid = buildVersion5Matrix(seedKey);
+          const modulePaths = [];
+
+          for (let r = 0; r < QR_SIZE; r++) {
+            for (let c = 0; c < QR_SIZE; c++) {
+              if (grid[r][c] !== 1) continue;
+              if (isFinderOrSeparator(r, c)) continue;
+
+              const isAlignCenter = (r === 30 && c === 30);
+              const radius = isAlignCenter ? ALIGN_DOT_RADIUS : MODULE_RADIUS;
+              modulePaths.push(buildOrganicModulePath(grid, r, c, radius));
+            }
+          }
+
+          // Three sharp 90-degree 7x7 corner finder patterns
+          const finderMarkup = [
+            [0, 0],
+            [30, 0],
+            [0, 30]
+          ].map(([x, y]) => `
+            <path fill="#000000" fill-rule="evenodd" d="M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}h5v5h-5z"/>
+            <rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#000000"/>
+          `).join('');
+
+          // Wide solid black Monobank cat head silhouette centered at (18.5, 18.5)
+          const catSilhouetteMarkup = `
+            <path
+              fill="#000000"
+              d="M18.50 16.52
+                 C19.05 16.52 19.45 16.64 19.72 16.82
+                 C20.12 16.25 20.52 15.72 20.78 15.48
+                 C20.96 15.32 21.18 15.40 21.25 15.65
+                 C21.44 16.32 21.56 17.08 21.62 17.75
+                 C22.02 18.45 21.96 19.58 21.28 20.42
+                 C20.58 21.24 19.60 21.60 18.50 21.60
+                 C17.40 21.60 16.42 21.24 15.72 20.42
+                 C15.04 19.58 14.98 18.45 15.38 17.75
+                 C15.44 17.08 15.56 16.32 15.75 15.65
+                 C15.82 15.40 16.04 15.32 16.22 15.48
+                 C16.48 15.72 16.88 16.25 17.28 16.82
+                 C17.55 16.64 17.95 16.52 18.50 16.52 Z"
+            />
+          `;
+
+          elQrMount.innerHTML = `
+            <svg
+              width="172"
+              height="172"
+              viewBox="0 0 ${QR_SIZE} ${QR_SIZE}"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="QR-код квитка ${state.ticketNumber}"
+            >
+              <rect width="${QR_SIZE}" height="${QR_SIZE}" fill="#ffffff"/>
+              ${finderMarkup}
+              <path d="${modulePaths.join('')}" fill="#000000"/>
+              ${catSilhouetteMarkup}
+            </svg>
+          `;
+        } catch (err) {
+          console.error('Error rendering QR code:', err);
+        }
+      }
+
+      /**
+       * Formats user's real current date & time as:
+       * "Purchased November 27 in 2:39 AM"
+       */
+      function updateRealDateTime() {
+        try {
+          const now = new Date();
+          const months = [
+            'January', 'February', 'March', 'April', 'May', 'June',
+            'July', 'August', 'September', 'October', 'November', 'December'
+          ];
+          const month = months[now.getMonth()];
+          const day = now.getDate();
+
+          let hours = now.getHours();
+          const minutes = String(now.getMinutes()).padStart(2, '0');
+          const ampm = hours >= 12 ? 'PM' : 'AM';
+          hours = hours % 12;
+          if (hours === 0) hours = 12;
+
+          elPurchaseMeta.textContent = `Purchased ${month} ${day} in ${hours}:${minutes} ${ampm}`;
+        } catch (err) {
+          console.error('Error updating timestamp:', err);
+        }
+      }
+
+      /**
+       * Renders countdown badge text, thin SVG progress ring, and active/expired colors.
+       */
+      function renderTimer() {
+        const mins = Math.floor(state.remainingSeconds / 60);
+        const secs = state.remainingSeconds % 60;
+        const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+        if (state.remainingSeconds > 0) {
+          elStatusPill.style.background = ACTIVE_PILL_BG;
+          elTimerRing.style.stroke = '#3aa76d';
+          elTimerRingBg.style.stroke = 'rgba(58, 167, 109, 0.22)';
+          elStatusText.textContent = `Ticket is valid — ${formatted}`;
+        } else {
+          elStatusPill.style.background = EXPIRED_PILL_BG;
+          elTimerRing.style.stroke = '#d93025';
+          elTimerRingBg.style.stroke = 'rgba(217, 48, 37, 0.22)';
+          elStatusText.textContent = 'Ticket expired — 00:00';
+        }
+
+        const progress = state.totalSeconds > 0 ? state.remainingSeconds / state.totalSeconds : 0;
+        elTimerRing.style.strokeDashoffset = `${RING_CIRCUMFERENCE * (1 - progress)}`;
+      }
+
+      /**
+       * Applies active ticket parameters to the card DOM and regenerates the 37x37 QR code.
+       */
+      function applyTicketData() {
+        elTransportTitle.textContent = state.transportName;
+        elTicketCountDisplay.textContent = formatTicketCountLabel(state.ticketCount);
+        elVehicleTypeLabel.textContent = state.transportName;
+        elVehicleNumber.textContent = state.vehicleNumber;
+        elTicketNumber.textContent = state.ticketNumber;
+        renderQRCode();
+      }
+
+      let timerInterval = null;
+
+      /**
+       * Starts or restarts the live 1-second countdown from the given duration in minutes.
+       * @param {number} minutes
+       */
+      function startCountdown(minutes) {
+        if (timerInterval) clearInterval(timerInterval);
+
+        state.durationMinutes = minutes;
+        state.totalSeconds = minutes * 60;
+        state.remainingSeconds = minutes * 60;
+        renderTimer();
+
+        timerInterval = setInterval(() => {
+          if (state.remainingSeconds > 0) {
+            state.remainingSeconds -= 1;
+            renderTimer();
+          } else {
+            clearInterval(timerInterval);
+          }
+        }, 1000);
+      }
+
+      /**
+       * Syncs selected visual styling for the 3-option one-tap Transport selector.
+       * @param {string} selectedValue
+       */
+      function setSelectedTransportOption(selectedValue) {
+        pendingTransport = selectedValue;
+
+        transportOptions.forEach((btn) => {
+          const isSelected = btn.dataset.transport === selectedValue;
+          const indicator = btn.querySelector('.option-indicator');
+          const check = btn.querySelector('.option-check');
+
+          btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+
+          if (isSelected) {
+            btn.classList.remove('border-[#e2e5eb]', 'bg-white', 'text-[#23252a]');
+            btn.classList.add('border-[#b054da]', 'bg-[#faf2fd]', 'text-[#111111]');
+            indicator.classList.remove('border-[#c8cdd6]');
+            indicator.classList.add('border-transparent');
+            indicator.style.background = 'linear-gradient(135deg, #7280ee 0%, #b054da 55%, #f24d86 100%)';
+            check.classList.remove('opacity-0');
+            check.classList.add('opacity-100');
+          } else {
+            btn.classList.remove('border-[#b054da]', 'bg-[#faf2fd]', 'text-[#111111]');
+            btn.classList.add('border-[#e2e5eb]', 'bg-white', 'text-[#23252a]');
+            indicator.classList.remove('border-transparent');
+            indicator.classList.add('border-[#c8cdd6]');
+            indicator.style.background = 'transparent';
+            check.classList.remove('opacity-100');
+            check.classList.add('opacity-0');
+          }
+        });
+      }
+
+      /**
+       * Syncs preset buttons (1..5), stepper input, and +/- disabled states for ticket quantity.
+       * @param {number} count
+       * @param {boolean} updateInputValue
+       */
+      function setPendingTicketCount(count, updateInputValue = true) {
+        const clamped = clampTicketCount(count);
+        pendingTicketCount = clamped;
+
+        if (updateInputValue) {
+          inputTicketCount.value = String(clamped);
+        }
+
+        qtyDecrementBtn.disabled = clamped <= MIN_TICKETS;
+        qtyIncrementBtn.disabled = clamped >= MAX_TICKETS;
+
+        qtyPresetButtons.forEach((btn) => {
+          const presetVal = parseInt(btn.dataset.qty, 10);
+          const isActive = presetVal === clamped;
+
+          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+
+          if (isActive) {
+            btn.classList.remove('border-[#e2e5eb]', 'bg-white', 'text-[#23252a]');
+            btn.classList.add('border-[#b054da]', 'bg-[#faf2fd]', 'text-[#8b3aa3]');
+          } else {
+            btn.classList.remove('border-[#b054da]', 'bg-[#faf2fd]', 'text-[#8b3aa3]');
+            btn.classList.add('border-[#e2e5eb]', 'bg-white', 'text-[#23252a]');
+          }
+        });
+      }
+
+      /** Opens the edit modal pre-filled with the current ticket state. */
+      function openModal() {
+        setSelectedTransportOption(state.transportName);
+        setPendingTicketCount(state.ticketCount, true);
+        inputVehicleNum.value = state.vehicleNumber;
+        inputTicketNum.value = state.ticketNumber;
+        inputDuration.value = state.durationMinutes;
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      /** Closes the edit modal. */
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      // One-tap transport preset selection
+      transportOptions.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setSelectedTransportOption(btn.dataset.transport);
+        });
+      });
+
+      // One-tap ticket quantity presets (1..5)
+      qtyPresetButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setPendingTicketCount(btn.dataset.qty, true);
+        });
+      });
+
+      // Quantity stepper decrement (-) and increment (+)
+      qtyDecrementBtn.addEventListener('click', () => {
+        setPendingTicketCount(pendingTicketCount - 1, true);
+      });
+
+      qtyIncrementBtn.addEventListener('click', () => {
+        setPendingTicketCount(pendingTicketCount + 1, true);
+      });
+
+      // Manual numeric input syncs with presets immediately and clamps on blur
+      inputTicketCount.addEventListener('input', () => {
+        const raw = inputTicketCount.value.trim();
+        if (raw === '') return;
+        setPendingTicketCount(raw, false);
+      });
+
+      inputTicketCount.addEventListener('blur', () => {
+        setPendingTicketCount(inputTicketCount.value, true);
+      });
+
+      // One-tap random ticket number generator inside modal
+      shuffleTicketNumBtn.addEventListener('click', () => {
+        inputTicketNum.value = generateRandomTicketNumber();
+      });
+
+      // Modal open/close controls
+      openModalBtn.addEventListener('click', openModal);
+      closeModalBtn.addEventListener('click', closeModal);
+      cancelModalBtn.addEventListener('click', closeModal);
+
+      modal.addEventListener('click', (event) => {
+        if (event.target === modal) closeModal();
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      // Save updates ticket, regenerates 37x37 QR, refreshes timestamp, and restarts countdown
+      editForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const newTicketCount = clampTicketCount(inputTicketCount.value || pendingTicketCount);
+        const newVehicleNum = inputVehicleNum.value.trim() || '000';
+        const newTicketNum = inputTicketNum.value.trim() || generateRandomTicketNumber();
+        const parsedMinutes = parseInt(inputDuration.value, 10);
+        const newDuration = Number.isFinite(parsedMinutes) && parsedMinutes > 0 ? parsedMinutes : 60;
+
+        state.transportName = pendingTransport || 'Тролейбус';
+        state.ticketCount = newTicketCount;
+        state.vehicleNumber = newVehicleNum;
+        state.ticketNumber = newTicketNum;
+
+        applyTicketData();
+        startCountdown(newDuration);
+        updateRealDateTime();
+        closeModal();
+      });
+
+      // Initial render & real-time updates
+      setSelectedTransportOption(state.transportName);
+      setPendingTicketCount(state.ticketCount, true);
+      applyTicketData();
+      updateRealDateTime();
+      startCountdown(state.durationMinutes);
+
+      setInterval(updateRealDateTime, 1000);
+    })();
+  </script>
+</body>
+</html>
